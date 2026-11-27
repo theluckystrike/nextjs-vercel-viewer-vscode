@@ -1,0 +1,31 @@
+// Sample vercel.json with routes, rewrites, redirects, headers, crons, regions and static findings
+{
+  "framework": "nextjs",
+  "regions": ["iad1", "sfo1"],
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": "https://api.example.com/:path*" }
+  ],
+  "redirects": [
+    { "source": "/docs", "destination": "/guides", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ],
+  "crons": [
+    { "path": "/api/cron/cleanup", "schedule": "0 3 * * *" }
+  ],
+  "functions": {
+    "api/reports/*.ts": { "memory": 1024, "maxDuration": 30 }
+  },
+  "env": {
+    "NEXT_PUBLIC_APP_URL": "https://app.example.com",
+    "STRIPE_SECRET_KEY": "sk_live_hardcoded_demo_token_12345"
+  }
+}

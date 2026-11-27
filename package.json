@@ -1,0 +1,320 @@
+{
+  "name": "zovo-nextjs-vercel-viewer",
+  "displayName": "Next.js & Vercel Config Audit",
+  "description": "Inspect vercel.json and next.config.mjs/js/ts offline in VS Code: routes, rewrites, redirects, security headers, CSP scorecard, crons, images, regions and static security findings without Vercel CLI or network calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/nextjs-vercel-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/nextjs-vercel-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/nextjs-vercel-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "nextjs",
+    "next.config",
+    "vercel",
+    "vercel.json",
+    "csp",
+    "headers",
+    "redirects",
+    "security"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-nextview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-nextview.viewer",
+        "displayName": "Next.js & Vercel Config Audit",
+        "selector": [
+          {
+            "filenamePattern": "vercel.json"
+          },
+          {
+            "filenamePattern": "next.config.mjs"
+          },
+          {
+            "filenamePattern": "next.config.js"
+          },
+          {
+            "filenamePattern": "next.config.ts"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoNextview.openWith",
+        "title": "Open in Next.js & Vercel Config Audit",
+        "category": "Next.js & Vercel Config Audit",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoNextview.openSample",
+        "title": "Open the Sample vercel.json File",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.auditSecurity",
+        "title": "Audit Next.js & Vercel security (Pro, 1 free try)",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.diffConfigs",
+        "title": "Compare two Next.js or Vercel configs (Pro, 1 free try)",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.exportRouteMap",
+        "title": "Export route, header and cron inventory (Pro, 1 free try)",
+        "category": "Next.js & Vercel Config Audit"
+      },
+      {
+        "command": "zovoNextview.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit Next.js & Vercel security"
+      },
+      {
+        "command": "zovoNextview.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two Next.js or Vercel configs"
+      },
+      {
+        "command": "zovoNextview.zovoPro.exportRouteMap",
+        "title": "Zovo Pro: Export route, header and cron inventory"
+      },
+      {
+        "command": "zovoNextview.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit Next.js & Vercel security"
+      },
+      {
+        "command": "zovoNextview.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two Next.js or Vercel configs"
+      },
+      {
+        "command": "zovoNextview.zovoTitle.exportRouteMap",
+        "title": "Zovo Pro: Export route, header and cron inventory"
+      },
+      {
+        "command": "zovoNextview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNextview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNextview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNextview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNextview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNextview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNextview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoNextview.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-nextview.viewer' && config.zovoNextview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoNextview.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-nextview.viewer' && config.zovoNextview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoNextview.zovoTitle.exportRouteMap",
+          "when": "activeCustomEditorId == 'zovo-nextview.viewer' && config.zovoNextview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoNextview.openWith",
+          "when": "resourceFilename =~ /^(vercel\\.json|next\\.config\\.(mjs|js|ts))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoNextview.zovoPro.auditSecurity",
+          "when": "resourceFilename =~ /^(vercel\\.json|next\\.config\\.(mjs|js|ts))$/i && !explorerResourceIsFolder && config.zovoNextview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoNextview.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(vercel\\.json|next\\.config\\.(mjs|js|ts))$/i && !explorerResourceIsFolder && config.zovoNextview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoNextview.zovoPro.exportRouteMap",
+          "when": "resourceFilename =~ /^(vercel\\.json|next\\.config\\.(mjs|js|ts))$/i && !explorerResourceIsFolder && config.zovoNextview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoNextview.auditSecurity",
+          "when": "config.zovoNextview.showProTools"
+        },
+        {
+          "command": "zovoNextview.diffConfigs",
+          "when": "config.zovoNextview.showProTools"
+        },
+        {
+          "command": "zovoNextview.exportRouteMap",
+          "when": "config.zovoNextview.showProTools"
+        },
+        {
+          "command": "zovoNextview.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoNextview.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoNextview.zovoPro.exportRouteMap",
+          "when": "false"
+        },
+        {
+          "command": "zovoNextview.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoNextview.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoNextview.zovoTitle.exportRouteMap",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Next.js & Vercel Config Audit",
+      "properties": {
+        "zovoNextview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Next.js & Vercel Config Audit."
+        },
+        "zovoNextview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Configuration entries shown on one page."
+        },
+        "zovoNextview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and route/header/cron export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoNextview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoNextview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.nextview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoNextview.start",
+        "title": "Get started with Next.js & Vercel Config Audit",
+        "description": "Inspect vercel.json, next.config.mjs, next.config.js and next.config.ts files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a vercel.json or next.config file",
+            "description": "Click any vercel.json, next.config.mjs, next.config.js or next.config.ts file in the Explorer, or run Open in Next.js & Vercel Config Audit.\n[Open the sample vercel.json file](command:zovoNextview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A vercel.json file open in the viewer showing routes, rewrites, redirects, security headers, CSP scorecard, crons, images, regions and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoNextview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
